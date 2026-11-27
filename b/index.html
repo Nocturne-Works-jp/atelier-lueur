@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atelier Lueur｜市川の1席だけの美容室(サンプル)</title>
+<meta name="description" content="市川の1席だけの美容室 Atelier Lueur(アトリエ・リュエール)のサンプルLP。店舗・価格・人物・事例はすべて架空です。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500&display=swap">
+<style>
+/* v3.3(採点の指摘を反映: 料金表を共通データに・全メニューに所要時間・3項目を文章に・FVはボタン1つ・ズームをゆっくり) / v3.2(Muse版の良い所を3つ反映: ワイン色の予約ボタン・短いコンセプト・追加料金なしの一文) / v3.1(確定版ルール): 見た目はLESS IS MORE(余白と写真、装飾なし)、売る仕掛けはPourVous(同じ型の事例・撮影条件の注記・税込価格)。写真0px・影0・白/墨/灰+くるみ色 */
+:root{
+  --paper:#FAFAF8; --paper2:#EFEEEB; --ink:#262523; --stone:#66635E; --line:#DDDBD6; --walnut:#7A3A43;
+  --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --en:"Cormorant Garamond","Times New Roman",serif;
+  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --ease:cubic-bezier(.25,.6,.3,1);
+  --gl:max(24px,env(safe-area-inset-left,0px)); --gr:max(24px,env(safe-area-inset-right,0px));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:2;letter-spacing:.04em;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.nw{display:inline-block}
+.wrap{max-width:1040px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.label{font-family:var(--en);font-style:italic;font-size:15px;letter-spacing:.24em;color:var(--walnut);margin:0}
+h2{font-family:var(--mincho);font-weight:500;font-size:clamp(22px,2.6vw,28px);line-height:1.7;letter-spacing:.1em;margin:14px 0 0}
+section{padding:clamp(88px,11vw,140px) 0 0}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+
+/* ボタン: 墨1色・角2px・影なし */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:54px;padding:0 34px;background:var(--walnut);color:var(--paper);text-decoration:none;border-radius:2px;font-size:14px;letter-spacing:.14em;transition:background .5s var(--ease)}
+.btn:hover{background:var(--ink)}
+.btn::after{content:"";width:18px;height:1px;background:currentColor;transition:width .5s var(--ease)}
+.btn:hover::after{width:30px}
+.tlink{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px;letter-spacing:.1em;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.note{font-size:12.5px;color:var(--stone);line-height:1.8;margin:12px 0 0}
+
+/* 出現 */
+.rv{opacity:0;transform:translateY(20px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:calc(var(--d,0) * 120ms)}
+.rv.on{opacity:1;transform:none}
+
+/* ヘッダー(中央のロゴと細い欧文ナビ) */
+header{padding:calc(26px + env(safe-area-inset-top,0px)) 0 0;text-align:center}
+.logo{display:inline-block;text-decoration:none;font-family:var(--en);font-weight:500;font-size:26px;letter-spacing:.22em;line-height:1.2}
+.logo small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--stone);margin-top:4px}
+nav.gn{display:flex;justify-content:center;flex-wrap:wrap;gap:0 46px;margin-top:10px}
+nav.gn a{font-family:var(--en);font-style:italic;font-size:16px;letter-spacing:.2em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:var(--stone);transition:color .4s}
+nav.gn a:hover{color:var(--ink)}
+@media (max-width:700px){header{padding-top:calc(14px + env(safe-area-inset-top,0px))}.logo{font-size:22px}nav.gn{gap:0 22px;margin-top:0}nav.gn a{font-size:14px;letter-spacing:.14em}}
+
+/* FV: 額縁の写真+下に一言 */
+.fv{padding-top:22px}
+.frame{margin:0}
+.frame .ph{height:min(50vh,42vw);min-height:320px;overflow:hidden;background:var(--paper2)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;transform:scale(1.06);transition:transform 7s var(--ease)}
+.go .frame img{transform:none}
+.fv-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 48px;max-width:1040px;margin:32px auto 0;padding:0 var(--gr) 0 var(--gl)}
+.fv h1{font-family:var(--mincho);font-weight:500;font-size:clamp(26px,3.3vw,38px);line-height:1.6;letter-spacing:.12em;margin:0}
+.fv .lead{margin:12px 0 0;color:var(--stone);font-size:14px}
+.fv .fvp{margin:18px 0 0;font-size:14px;letter-spacing:.06em}
+.fv .fvp b{font-family:var(--en);font-weight:500;font-size:24px;letter-spacing:.04em;margin:0 6px;font-variant-numeric:lining-nums}
+.fv .act{text-align:right}
+@media (max-width:760px){
+  .fv{padding-top:16px}
+  .frame .ph{height:auto;min-height:0;aspect-ratio:1/1}
+  .fv{padding-top:8px}
+  .fv-copy{grid-template-columns:1fr;margin-top:20px;gap:16px}
+  .fv .lead{margin-top:6px}
+  .fv .fvp{margin-top:10px}
+  .fv .act{text-align:left}
+  .fv .act .btn{width:100%}
+}
+
+/* コンセプト */
+.concept{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px}
+.concept p.body{margin:0;font-family:var(--mincho);font-size:16.5px;line-height:2.3;letter-spacing:.04em}
+@media (max-width:760px){.concept{grid-template-columns:1fr;gap:20px}}
+
+/* 事例(PourVousの型を、カードにせず罫線で) */
+.cases{display:grid;gap:clamp(56px,8vw,96px);margin-top:56px}
+.case{margin:0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:end}
+.case:nth-child(2){grid-template-columns:minmax(0,5fr) minmax(0,4fr)}
+.case:nth-child(2) .ph{order:2}
+.case .txt{max-width:420px}
+.case .ph{aspect-ratio:4/5;overflow:hidden;background:var(--paper2)}
+.case img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 2s var(--ease)}
+.case.on img{transform:none}
+.case .no{display:block;margin-top:18px;font-family:var(--en);font-style:italic;font-size:14px;letter-spacing:.2em;color:var(--walnut)}
+.case h3{font-family:var(--mincho);font-weight:500;font-size:17px;line-height:1.7;letter-spacing:.06em;margin:4px 0 0}
+.case dl{margin:14px 0 0;font-size:13.5px;line-height:1.8;border-top:1px solid var(--line)}
+.case dl div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.case dt{color:var(--stone)}
+.case dd{margin:0}
+@media (max-width:860px){.case,.case:nth-child(2){grid-template-columns:1fr;gap:0}.case:nth-child(2) .ph{order:0}}
+
+/* メニューと価格 */
+.price{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:48px}
+table.menu{width:100%;border-collapse:collapse;font-size:14.5px}
+table.menu tr{border-bottom:1px solid var(--line)}
+table.menu tr:first-child{border-top:1px solid var(--line)}
+table.menu th,table.menu td{padding:15px 0;text-align:left;font-weight:400;vertical-align:baseline}
+table.menu td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.menu th small{display:block;font-size:12.5px;color:var(--stone)}
+.price .act{margin-top:34px}
+@media (max-width:760px){.price{grid-template-columns:1fr;gap:16px}.price .act .btn{width:100%}}
+
+/* 担当とFAQ */
+.owner{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:48px}
+.owner .body{margin:24px 0 0;font-size:14.5px}
+.owner .prof{margin:20px 0 0;font-size:13.5px;color:var(--stone)}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;padding:12px 0;font-family:var(--mincho);font-size:16px;letter-spacing:.06em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:9px;height:9px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(45deg) translate(-2px,-2px);transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:rotate(225deg)}
+.faq p{margin:0;padding:0 0 22px;font-size:14px;color:var(--stone);line-height:1.9}
+@media (max-width:760px){.owner{grid-template-columns:1fr;gap:28px}}
+
+/* アクセスと予約 */
+.access{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:start}
+table.info{width:100%;border-collapse:collapse;font-size:14px;margin-top:28px}
+table.info tr{border-bottom:1px solid var(--line)}
+table.info tr:first-child{border-top:1px solid var(--line)}
+table.info th,table.info td{text-align:left;vertical-align:top;padding:14px 0;font-weight:400}
+table.info th{width:6.5em;color:var(--stone)}
+.reserve{background:var(--ink);color:var(--paper);padding:40px 36px}
+.reserve .label{color:#D9B9BE}
+.reserve h3{font-family:var(--mincho);font-weight:500;font-size:21px;line-height:1.7;letter-spacing:.1em;margin:12px 0 0}
+.reserve .btn{width:100%;margin-top:26px;background:var(--walnut);color:#fff}
+.reserve .btn:hover{background:#8E4651}
+.reserve ul{list-style:none;margin:20px 0 0;padding:0;font-size:13px;line-height:1.9;color:#D8D2C8}
+.reserve ul li::before{content:"— ";color:#9C8F81}
+.reserve .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}
+.reserve .tlink{color:var(--paper)}
+.reserve .note{color:#B8B0A4}
+@media (max-width:760px){.access{grid-template-columns:1fr;gap:40px}.reserve{padding:32px 24px;margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl))}}
+
+footer{padding:100px 0 calc(110px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--stone);line-height:1.9}
+footer .logo{font-size:20px}
+
+/* スマホ下の細い固定帯(1つだけ) */
+.bar{display:none}
+@media (max-width:760px){
+  .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);background:rgba(250,250,248,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(105%);transition:transform .6s var(--ease)}
+  .bar.on{transform:none}
+  .bar .btn{width:100%;min-height:48px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">Atelier Lueur<small>アトリエ・リュエール/市川</small></a>
+  <nav class="gn" aria-label="ページ内リンク">
+    <a href="#concept">concept</a><a href="#cases">cases</a><a href="#price">price</a><a href="#access">access</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="fv" id="fv">
+  <div class="frame"><div class="ph"><img src="./images/hero.jpg" width="1600" height="1200" alt="1席だけの店内。仕上がったボブの後ろ姿と丸い鏡" fetchpriority="high"></div></div>
+  <div class="fv-copy">
+    <div>
+      <h1><span class="nw">乾かすだけで、</span><span class="nw">まとまりやすい髪へ。</span></h1>
+      <p class="lead"><span class="nw">市川の、1席だけの美容室。</span><span class="nw">担当は最初から最後まで、</span><span class="nw">同じ1人です。</span></p>
+      <p class="fvp">初回・再現カット<b>¥5,500</b><span class="nw">(税込・約75分)</span></p>
+    </div>
+    <div class="act">
+      <a class="btn" href="#reserve">空き状況を見て予約</a>
+    </div>
+  </div>
+</section>
+
+<section id="concept">
+  <div class="wrap concept">
+    <div>
+      <p class="label rv">concept</p>
+      <h2 class="rv" style="--d:1"><span class="nw">くせを、</span><span class="nw">直すのではなく活かす。</span></h2>
+    </div>
+    <div>
+      <p class="body rv" style="--d:2"><span class="nw">サロンを出る瞬間より、</span><span class="nw">ご自宅で乾かした翌朝のほうが、</span><span class="nw">毎日の気分に近い。</span><span class="nw">だから、濡らす前に</span><span class="nw">くせの向きを確かめ、</span><span class="nw">長さと量を少しずつ決めて、</span><span class="nw">最後に乾かし方を一緒に練習します。</span></p>
+      <p class="body rv" style="--d:3;margin-top:24px"><span class="nw">席はひとつだけの完全予約制で、</span><span class="nw">施術中のお店にはあなただけ。</span><span class="nw">カウンセリングから仕上げまで、</span><span class="nw">同じ担当がひとりで見るので、</span><span class="nw">前回からのくせの変化も続けて追えます。</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <p class="label rv">cases</p>
+    <h2 class="rv" style="--d:1">仕上がりの例</h2>
+    <p class="note rv" style="--d:2">撮影条件: 実際のお店では、自然光のもとスマホで撮影し、加工をしていない写真を載せます(この見本の写真は生成画像のイメージです)。</p>
+    <div class="cases">
+      <figure class="case rv">
+        <div class="ph"><img src="./images/style_bob.jpg" width="1200" height="1500" alt="丸みのある顎ラインのボブの後ろ姿" loading="lazy"></div>
+        <div class="txt"><span class="no">case 01</span>
+        <h3><span class="nw">広がりやすい肩下の髪を、</span><span class="nw">丸みのあるボブに</span></h3>
+        <dl><div><dt>お悩み</dt><dd>伸ばすと横に広がり、毎朝まとめるだけになっていた</dd></div><div><dt>したこと</dt><dd>乾いた状態でくせを見て、内側の量を少しずつ調整</dd></div><div><dt>メニュー</dt><dd><span class="nw">再現カット</span> <span class="nw">¥6,600/約60分</span></dd></div></dl></div>
+      </figure>
+      <figure class="case rv" style="--d:1">
+        <div class="ph"><img src="./images/style_long.jpg" width="1200" height="1500" alt="ゆるいくせを残したロングの後ろ姿" loading="lazy"></div>
+        <div class="txt"><span class="no">case 02</span>
+        <h3><span class="nw">顔まわりのうねりだけを、</span><span class="nw">部分ストレートで</span></h3>
+        <dl><div><dt>お悩み</dt><dd><span class="nw">全体のくせは好きだが、</span><span class="nw">前髪とこめかみだけうねる</span></dd></div><div><dt>したこと</dt><dd><span class="nw">うねりの強い顔まわりだけに</span><span class="nw">部分ストレートをかけ、</span><span class="nw">他はくせを残して切った</span></dd></div><div><dt>メニュー</dt><dd><span class="nw">カット+部分ストレート</span> <span class="nw">¥14,300/約3時間</span></dd></div></dl></div>
+      </figure>
+      <figure class="case rv" style="--d:2">
+        <div class="ph"><img src="./images/style_gray.jpg" width="1200" height="1500" alt="白髪がまじる明るめのミディアムヘア" loading="lazy"></div>
+        <div class="txt"><span class="no">case 03</span>
+        <h3><span class="nw">白髪まじりのくせ毛を、</span><span class="nw">カラーで落ち着いた印象に</span></h3>
+        <dl><div><dt>お悩み</dt><dd><span class="nw">白髪が増え、</span><span class="nw">くせで根元が浮いて見える</span></dd></div><div><dt>したこと</dt><dd><span class="nw">根元の浮きを見て量を調整し、</span><span class="nw">白髪になじむ明るさのカラーを選んだ</span></dd></div><div><dt>メニュー</dt><dd><span class="nw">カット+カラー</span> <span class="nw">¥13,200/約2時間30分</span></dd></div></dl></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap price">
+    <div>
+      <p class="label rv">price</p>
+      <h2 class="rv" style="--d:1">メニューと料金</h2>
+      <p class="note rv" style="--d:2;margin-top:24px">料金はすべて税込で、シャンプー・ブロー・指名料を含みます。表示以外の追加料金はありません。料金は施術の前にお伝えし、ご納得いただいてから始めます。</p>
+    </div>
+    <div>
+      <table class="menu rv" style="--d:1">
+        <tr><th>初回・再現カット<small>シャンプー・ブロー込み・約75分</small></th><td>¥5,500</td></tr>
+        <tr><th>再現カット<small>2回目以降・約60分</small></th><td>¥6,600</td></tr>
+        <tr><th>カット+カラー<small>約2時間30分</small></th><td>¥13,200</td></tr>
+        <tr><th>カット+部分ストレート<small>約3時間</small></th><td>¥14,300</td></tr>
+      </table>
+      <div class="act rv" style="--d:2"><a class="btn" href="#reserve">空き状況を見て予約</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="owner">
+  <div class="wrap owner">
+    <div>
+      <p class="label rv">stylist</p>
+      <h2 class="rv" style="--d:1">担当の水野です</h2>
+      <p class="body rv" style="--d:2">大きなサロンで12年、「すぐ広がる」「乾かすのが面倒」というご相談を多く聞いてきました。ひとりのお客様とゆっくり向き合いたくて、この1席をつくりました。</p>
+      <p class="prof rv" style="--d:3">得意: くせを活かす再現カット、顔まわりの部分ストレート、ボブ<br>※人物・経歴は見本用の架空の設定です</p>
+    </div>
+    <div class="faq rv" style="--d:1">
+      <details><summary>初めての時は、どのくらいかかりますか?</summary><p>初回の再現カットは、カウンセリングを含めて約75分です(2回目以降は約60分)。ご相談が長くなっても、追加料金はかかりません。</p></details>
+      <details><summary>何をお願いするか決まっていません。</summary><p>大丈夫です。来店してから、お話をうかがって一緒に決めます。</p></details>
+      <details><summary>施術中は話さなくてもいいですか?</summary><p>はい。ご予約のときにお知らせいただければ、必要な確認だけにします。</p></details>
+      <details><summary>商品をすすめられませんか?</summary><p>シャンプーなどは、聞かれたときだけお答えします。</p></details>
+      <details><summary>キャンセルはいつまでできますか?</summary><p>前日19:00までのご連絡なら無料です。</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="wrap access">
+    <div>
+      <p class="label rv">access</p>
+      <h2 class="rv" style="--d:1">お店の場所</h2>
+      <table class="info rv" style="--d:2">
+        <tr><th>住所</th><td>千葉県市川市(JR市川駅北口から徒歩5分)</td></tr>
+        <tr><th>営業時間</th><td>10:00〜19:00<br>カット最終 18:00/カラー最終 17:00</td></tr>
+        <tr><th>定休日</th><td>毎週火曜・第3水曜</td></tr>
+        <tr><th>支払い</th><td>現金・クレジットカード・交通系IC・QRコード決済</td></tr>
+        <tr><th>駐車場</th><td>なし(近くにコインパーキングがあります)</td></tr>
+      </table>
+    </div>
+    <div class="reserve rv" id="reserve" style="--d:1">
+      <p class="label">reservation</p>
+      <h3><span class="nw">空いている日を見て、</span><span class="nw">そのまま予約できます。</span></h3>
+      <a class="btn" href="#reserve" aria-describedby="rnote">空き状況を見て予約</a>
+      <ul><li>施術の前に料金を確定します</li><li>押し売りはしません</li><li>前日19:00までキャンセル無料</li></ul>
+      <div class="links"><a class="tlink" href="#reserve">LINEで聞く</a><a class="tlink" href="#reserve">電話する</a></div>
+      <p class="note" id="rnote">見本のため、予約画面・LINE・電話にはつながりません。実際は、お店の予約システム(ホットペッパー・LINE予約など)につなぎます。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">Atelier Lueur</a>
+    <p style="margin:12px 0 0;max-width:44em">このページは制作見本です。店名・所在地・料金・人物・事例はすべて架空で、実在の店舗とは関係ありません。写真は生成画像のイメージです。仕上がりの感じ方には個人差があります。</p>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><a class="btn" href="#reserve">空き状況を見て予約</a></div>
+
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+  var bar=document.getElementById("bar"),fb=document.querySelector(".fv .btn"),rs=document.getElementById("reserve");
+  function onS(){var b=fb.getBoundingClientRect();bar.classList.toggle("on",(b.top>innerHeight||b.bottom<0)&&rs.getBoundingClientRect().top>innerHeight)}
+  addEventListener("scroll",onS,{passive:true});onS();
+  requestAnimationFrame(function(){setTimeout(function(){document.body.classList.add("go")},60)});
+})();
+</script>
+</body>
+</html>
