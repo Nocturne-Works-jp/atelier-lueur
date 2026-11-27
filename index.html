@@ -2,30 +2,179 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Nocturne Works の制作見本|美容室LP 2案</title>
+<title>Nocturne Works｜小さなお店のLP制作見本</title>
+<meta name="description" content="Nocturne Works の制作見本。同じ架空の美容室を、雰囲気の違う2案で作りました。">
+<meta name="theme-color" content="#1C2028">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500&display=swap">
 <style>
-:root{--bg:#FAFAF8;--ink:#262523;--sub:#66635E;--line:#DDDBD6;--accent:#7A3A43}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9;padding:56px max(20px,env(safe-area-inset-left)) 64px}
-.w{max-width:720px;margin:0 auto}h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500;font-size:clamp(24px,4vw,32px);letter-spacing:.08em;margin:0}
-p{color:var(--sub);margin:12px 0 0;font-size:14.5px}
-.cards{display:grid;gap:16px;margin-top:36px}
-a.c{display:block;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:22px 0}
-a.c:last-child{border-bottom:1px solid var(--line)}
-a.c b{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500;font-size:20px}
-a.c span{display:block;color:var(--sub);font-size:14px}
-a.c i{font-style:normal;color:var(--accent);font-size:14px}
-small{display:block;margin-top:40px;color:var(--sub);font-size:12px;line-height:1.8}
+/* 入口: 夜(Nocturne)の紺を玄関の色に、中は白い紙。写真0px・影なし・差し色はワイン1色(B案と共通) */
+:root{
+  --night:#1C2028; --night2:#262B35; --paper:#FAFAF8; --paper2:#F0EEEA;
+  --ink:#24262B; --stone:#626670; --line:#DCDAD5; --moon:#E9E3D3; --wine:#7A3A43;
+  --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --en:"Cormorant Garamond","Times New Roman",serif;
+  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --ease:cubic-bezier(.25,.6,.3,1);
+  --gl:max(24px,env(safe-area-inset-left,0px)); --gr:max(24px,env(safe-area-inset-right,0px));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.95;letter-spacing:.03em}
+img{display:block;max-width:100%}
+a{color:inherit}
+.nw{display:inline-block}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+
+/* 玄関(夜) */
+.door{background:var(--night);color:var(--moon);padding:calc(28px + env(safe-area-inset-top,0px)) 0 clamp(72px,10vw,120px);position:relative;overflow:hidden}
+.door::after{content:"";position:absolute;right:max(24px,8vw);top:clamp(70px,9vw,110px);width:clamp(54px,7vw,84px);aspect-ratio:1;border-radius:50%;box-shadow:inset -14px -6px 0 0 var(--moon);opacity:.9;transform:rotate(-20deg)}
+.brand{font-family:var(--en);font-weight:500;font-size:22px;letter-spacing:.24em;margin:0}
+.brand small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.2em;opacity:.7;margin-top:2px}
+.door h1{font-family:var(--mincho);font-weight:500;font-size:clamp(25px,4.2vw,46px);line-height:1.6;letter-spacing:.06em;margin:clamp(56px,8vw,96px) 0 0;max-width:15em}
+.door .lead{margin:20px 0 0;max-width:34em;color:#C9C4B8;font-size:15px}
+.door .kick{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;margin-top:20px;font-size:13px;letter-spacing:.12em;color:var(--moon);border-bottom:1px solid rgba(233,227,211,.5);padding-bottom:4px}
+
+/* 2案 */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin-top:calc(-1 * clamp(40px,6vw,72px));position:relative;z-index:2}
+.case{display:block;text-decoration:none;color:inherit;background:var(--paper)}
+.case .ph{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:var(--paper2)}
+.case img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform 1.2s var(--ease)}
+.case:hover img{transform:scale(1.03)}
+.case .tx{padding:22px 2px 0}
+.case .ab{font-family:var(--en);font-style:italic;font-size:15px;letter-spacing:.2em;color:var(--wine)}
+.case h2{font-family:var(--mincho);font-weight:500;font-size:clamp(20px,2.2vw,24px);letter-spacing:.08em;margin:4px 0 0;line-height:1.6}
+.case p{margin:8px 0 0;color:var(--stone);font-size:14px}
+.case .go{display:inline-flex;align-items:center;gap:12px;margin-top:16px;min-height:46px;padding:0 20px;border:1px solid var(--wine);font-size:14px;letter-spacing:.1em;color:var(--wine);transition:background .4s var(--ease),color .4s var(--ease)}
+.case:hover .go{background:var(--wine);color:#fff}
+.case .go::after{content:"";width:22px;height:1px;background:currentColor;transition:width .5s var(--ease)}
+.case:hover .go::after{width:34px}
+@media (max-width:760px){.pair{grid-template-columns:1fr;gap:44px}}
+
+/* 比べるポイント */
+.sec{padding:clamp(80px,10vw,120px) 0 0}
+.label{font-family:var(--en);font-style:italic;font-size:15px;letter-spacing:.22em;color:var(--wine);margin:0}
+.sec h3{font-family:var(--mincho);font-weight:500;font-size:clamp(21px,2.4vw,26px);letter-spacing:.08em;margin:10px 0 0;line-height:1.6}
+.tw{overflow-x:auto;margin-top:28px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);font-weight:400}
+thead th{font-size:13px;color:var(--stone);border-bottom:1px solid var(--ink)}
+tbody th{color:var(--stone);width:9em}
+@media (max-width:760px){table{min-width:0}thead{display:none}tbody tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}tbody th,tbody td{display:block;border:0;padding:2px 0;width:auto}tbody th{font-size:13px;margin-bottom:4px}tbody td::before{content:attr(data-l);display:inline-block;min-width:3.4em;color:var(--wine);font-family:var(--en);font-style:italic;letter-spacing:.1em}}
+.door::after{pointer-events:none}
+@media (max-width:760px){.door::after{top:calc(104px + env(safe-area-inset-top,0px));right:var(--gr);width:34px;box-shadow:inset -7px -3px 0 0 var(--moon)}}
+
+/* 流れ */
+.flow{list-style:none;margin:28px 0 0;padding:0;max-width:760px;counter-reset:f;border-top:1px solid var(--line)}
+.flow li{counter-increment:f;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.flow li::before{content:counter(f,decimal-leading-zero);font-family:var(--en);font-size:20px;color:var(--wine);line-height:1.6}
+.flow b{font-weight:500}
+.flow span{grid-column:2;color:var(--stone);font-size:14px}
+
+/* 料金と納期 */
+.plans{margin-top:28px;border-top:1px solid var(--ink)}
+.plans div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.plans b{font-family:var(--mincho);font-weight:500;font-size:18px;letter-spacing:.06em}
+.plans .p{font-family:var(--en);font-size:24px;font-weight:500;letter-spacing:.02em;white-space:nowrap;font-variant-numeric:lining-nums}
+.plans span:not(.p){grid-column:1/-1;color:var(--stone);font-size:14px}
+.note{margin:14px 0 0;color:var(--stone);font-size:13px}
+.ask{margin-top:clamp(64px,8vw,96px);border:1px solid var(--line);padding:clamp(28px,4vw,44px)}
+.ask h3{margin-top:6px}
+.ask p{margin:12px 0 0;color:var(--stone);font-size:14.5px;max-width:40em}
+.ask .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;margin-top:22px;background:var(--wine);color:#fff;text-decoration:none;font-size:14px;letter-spacing:.12em}
+/* 最後の見本リンク */
+.again{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.again a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 26px;border:1px solid var(--wine);color:var(--wine);text-decoration:none;font-size:14px;letter-spacing:.1em;transition:background .4s var(--ease),color .4s var(--ease)}
+.again a:hover{background:var(--wine);color:#fff}
+@media (max-width:760px){.again a{flex:1 1 100%}}
+/* 締め */
+.foot{background:var(--night);color:#C9C4B8;margin-top:clamp(80px,10vw,120px);padding:56px 0 calc(48px + env(safe-area-inset-bottom,0px));font-size:12.5px;line-height:1.9}
+.foot .brand{color:var(--moon);font-size:19px}
+.foot p{margin:12px 0 0;max-width:46em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body><div class="w">
-<h1>Nocturne Works の制作見本</h1>
-<p style="margin-top:4px">美容室のLP 2案</p>
-<p>同じ架空の美容室「Atelier Lueur」を、雰囲気の違う2案で作りました。お店の雰囲気に近いほうをご覧ください。</p>
-<div class="cards">
-<a class="c" href="./a/"><b>A案 温かみ・王道</b><span>大きな店内写真と、ていねいな説明文で安心感を出す形</span><i>A案を見る →</i></a>
-<a class="c" href="./b/"><b>B案 洗練・ミニマル</b><span>余白と写真で見せ、言葉を短くした形</span><i>B案を見る →</i></a>
-</div>
-<small>どちらも制作見本です。店名・所在地・料金・人物・事例はすべて架空で、実在の店舗とは関係ありません。写真は生成画像です。制作にはAIツールを使い、人の目で確認しています。</small>
-</div></body></html>
+<body>
+
+<header class="door">
+  <div class="wrap">
+    <p class="brand">Nocturne Works<small>ノクターン・ワークス/小さなお店のLP制作</small></p>
+    <h1><span class="nw">お店の空気と</span><span class="nw">料金が伝わり、</span><span class="nw">予約まで進める</span><span class="nw">1ページを。</span></h1>
+    <p class="lead"><span class="nw">同じ架空の美容室を、</span><span class="nw">雰囲気の違う2つの案で作りました。</span><span class="nw">「お店に近いのはどちらか」を</span><span class="nw">選ぶところから、</span><span class="nw">ご相談を始められます。</span></p>
+    <a class="kick" href="#compare">2案の違いを先に見る</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="pair">
+      <a class="case" href="./a/">
+        <div class="ph"><img src="./thumbs/a_photo.jpg" width="900" height="560" alt="A案の写真。窓の光が入る、席がひとつの店内"></div>
+        <div class="tx"><span class="ab">plan A</span><h2>温かみ・王道</h2><p><span class="nw">大きな店内写真と、</span><span class="nw">ていねいな説明文で、</span><span class="nw">初めての人を安心させる形。</span></p><span class="go">A案を見る</span></div>
+      </a>
+      <a class="case" href="./b/">
+        <div class="ph"><img src="./thumbs/b_photo.jpg" width="900" height="560" alt="B案の写真。仕上がったボブの後ろ姿"></div>
+        <div class="tx"><span class="ab">plan B</span><h2>洗練・ミニマル</h2><p><span class="nw">余白と写真で見せ、</span><span class="nw">言葉を短くして、</span><span class="nw">お店の感性を伝える形。</span></p><span class="go">B案を見る</span></div>
+      </a>
+    </div>
+  </div>
+
+  <section class="sec" id="compare">
+    <div class="wrap">
+      <p class="label">compare</p>
+      <h3>2案の違い</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th></th><th>A案 温かみ・王道</th><th>B案 洗練・ミニマル</th></tr></thead>
+          <tbody>
+            <tr><th>最初の写真</th><td data-l="A案">店内を大きく。空間の雰囲気から伝える</td><td data-l="B案">髪の仕上がりを主役に</td></tr>
+            <tr><th>言葉の量</th><td data-l="A案">多め。理由までていねいに書く</td><td data-l="B案">少なめ。短い言葉で言い切る</td></tr>
+            <tr><th>向いているお店</th><td data-l="A案">初めての人の不安を減らしたい</td><td data-l="B案">お店の世界観を先に感じてほしい</td></tr>
+            <tr><th>共通</th><td colspan="2" data-l="共通">スマホで見て、そのまま予約まで進める1ページ。料金は税込ではっきり表示</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="label">flow</p>
+      <h3>ご依頼の流れ</h3>
+      <ol class="flow">
+        <li><b>8つの質問にお答えいただく</b><span>お店のこと、来てほしいお客様、使える写真など。箇条書きで大丈夫です。</span></li>
+        <li><b>A案・B案のどちらに近いかを決める</b><span>見本を見て、近いほうを土台にします。</span></li>
+        <li><b>構成と文章の案をお見せする</b><span>ここで一度ご確認いただいてから作ります。</span></li>
+        <li><b>制作・修正(3回まで)・納品</b><span>データ一式と、お店の名義で公開するための手順書をお渡しします。</span></li>
+      </ol>
+      <p class="label" style="margin-top:clamp(64px,8vw,96px)">price</p>
+      <h3>料金と納期の目安</h3>
+      <div class="plans">
+        <div><b>ライト</b><span class="p">¥20,000〜</span><span>1ページ・7セクションまで/素材がそろってから7営業日/修正は構成の確認1回+制作後3回</span></div>
+        <div><b>スタンダード</b><span class="p">¥65,000〜</span><span>10セクションまで/最初の画面を2案/10〜14営業日/納品後1か月の軽い差し替え</span></div>
+        <div><b>プレミアム</b><span class="p">¥120,000〜</span><span>動きと演出つき/写真・画像の用意/15〜20営業日</span></div>
+      </div>
+      <p class="note">税込。撮影・ロゴ・ドメインやサーバーの契約・公開の代行は含みません。内容によって変わる場合は、作る前にお見積りをお伝えします。</p>
+      <div class="ask">
+        <p class="label">contact</p>
+        <h3>ご相談はこちらから</h3>
+        <p>「A案とB案、どちらが近いか」だけでも大丈夫です。ご相談の窓口は準備中です。</p>
+        <span class="btn" style="opacity:.55">相談する(準備中)</span>
+      </div>
+      <div class="again"><a href="./a/">A案を見る(温かみ・王道)</a><a href="./b/">B案を見る(洗練・ミニマル)</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="brand">Nocturne Works</p>
+    <p>このページと2つの見本は、制作見本です。店名・所在地・料金・人物・事例はすべて架空で、実在の店舗とは関係ありません。写真は生成画像です。制作にはAIツールを使い、人の目で確認しています。集客や売上をお約束するものではありません。</p>
+  </div>
+</footer>
+</body>
+</html>
