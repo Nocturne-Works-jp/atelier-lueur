@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>SHIZUKU SODA 柑橘のクラフトソーダ|LP制作見本(架空ブランド)</title>
 <meta name="description" content="Nocturne Works のLP制作見本。架空のクラフトソーダで、しぶき・泡・味ごとの色面など、商品を明るく弾ける写真で見せる形を実演しています。">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
@@ -52,11 +53,35 @@ a{color:inherit}
 .fv-price{margin-top:24px;font-size:14px}
 .fv-price b{font-family:var(--latin);font-size:28px;font-weight:700;margin:0 2px}
 .fv .btn{margin-top:18px}
-.fv-photo{position:relative;margin-right:calc((100vw - min(100vw - 40px,var(--wrap))) / -2)}
-.fv-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:36px 0 0 36px}
-.bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:36px 0 0 36px}
+.fv-photo{position:relative;margin-right:calc((100vw - min(100vw - 40px,var(--wrap))) / -2 + 12px)}
+/* 写真を、しぶきの形に切り抜く */
+.fv-shape{-webkit-mask:url(img/splash-fv.svg) center/100% 100% no-repeat;mask:url(img/splash-fv.svg) center/100% 100% no-repeat}
+.fv-shape img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+/* 写真の外へ飛ぶしずく(読み込みのときに1回だけ、瓶の位置から弾ける) */
+.drops{position:absolute;inset:0;pointer-events:none}
+.drops i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);background:var(--c,var(--teal));opacity:var(--o,.55);border-radius:50% 0 50% 50%;transform:rotate(var(--r))}
+.drops i{animation:bob var(--bd,4.6s) ease-in-out infinite}
+.js .drops i{animation:burst .9s cubic-bezier(.15,.85,.25,1) var(--w,.15s) both,bob var(--bd,4.6s) ease-in-out calc(var(--w,.15s) + .9s) infinite}
+.drops i:nth-child(2n){--bd:5.6s;--bx:-6px;--by:-8px}
+.drops i:nth-child(3n){--bd:3.9s;--bx:3px;--by:-13px}
+@keyframes burst{from{transform:translate(var(--fx),var(--fy)) rotate(var(--r)) scale(.2);opacity:0}}
+/* しずくの浮遊: transform(弾ける動き)と重ならないよう、個別の translate で動かす */
+@keyframes bob{0%,100%{translate:0 0}50%{translate:var(--bx,5px) var(--by,-10px)}}
+/* しぶき形の波打ち: rotate/scale の個別指定で、transform(広がる動き)と合成する */
+@keyframes wobble{0%,100%{rotate:0deg;scale:1}33%{rotate:5deg;scale:1.05 .97}66%{rotate:-4deg;scale:.97 1.04}}
+/* 区切りの波(しぶきの縁) */
+.edge{position:absolute;left:0;width:100%;height:44px;display:block;pointer-events:none;z-index:1}
+.edge.in{bottom:-1px}
+.edge.up{bottom:calc(100% - 1px)}
+.edge.down{top:calc(100% - 1px);transform:scaleY(-1)}
 .bubbles span{position:absolute;bottom:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 6px rgba(14,104,116,.18);opacity:0;animation:rise var(--d) ease-in infinite;animation-delay:var(--w)}
 @keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(-62vh);opacity:0}}
+/* 泡をFV以外にも: 文字の後ろ(z-index)・左右の端だけに置き、読みやすさを保つ */
+.scene-sec .bubbles,.last .bubbles{z-index:0}
+.scene-sec .wrap,.last .wrap{position:relative;z-index:1}
+.bubbles.dk span{border-color:rgba(14,104,116,.45);box-shadow:none}
+.last .bubbles span{border-color:rgba(255,255,255,.7);box-shadow:none}
 
 /* 共通の見出し */
 .sec{padding:116px 0}
@@ -67,7 +92,7 @@ a{color:inherit}
 
 /* 2 ブランド・製法: 果実の接写+3つの手順 */
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
-.story-photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.story-photo img{width:100%;aspect-ratio:1;object-fit:cover;-webkit-mask:url(img/splash-blob.svg) center/contain no-repeat;mask:url(img/splash-blob.svg) center/contain no-repeat}
 .steps{list-style:none;margin-top:32px;display:grid;gap:22px}
 .steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
 .steps .n{width:44px;height:44px;border-radius:50%;background:var(--mizu-dk);color:var(--teal-dk);font-family:var(--latin);font-weight:700;font-size:18px;display:grid;place-items:center}
@@ -81,7 +106,15 @@ a{color:inherit}
 .flavor[data-f="lemon"]{--bg:var(--lemon-bg);--c:var(--lemon-ink);--d:var(--lemon)}
 .flavor[data-f="yuzu"]{--bg:var(--yuzu-bg);--c:var(--yuzu-ink);--d:var(--yuzu)}
 .flavor[data-f="blood"]{--bg:var(--blood-bg);--c:var(--blood-ink);--d:var(--blood)}
-.flavor .ph{position:relative;margin:-84px 0 0}
+.flavor .ph{position:relative;margin:-84px 0 0;isolation:isolate}
+/* 写真の後ろで、味の色のしぶきが弾ける */
+.flavor .ph::before{content:"";position:absolute;z-index:-1;right:-58px;top:-50px;width:92%;aspect-ratio:1;background:var(--d);-webkit-mask:url(img/splash-blob.svg) center/contain no-repeat;mask:url(img/splash-blob.svg) center/contain no-repeat;transition:transform .7s cubic-bezier(.2,.9,.25,1.2),opacity .5s}
+.flavor:nth-child(2) .ph::before{right:auto;left:-58px;transform:rotate(140deg)}
+.flavor .ph::before{animation:wobble 7s ease-in-out infinite}
+.flavor:nth-child(2) .ph::before{animation-duration:8.6s;animation-direction:reverse}
+.flavor:nth-child(3) .ph::before{animation-duration:6.2s}
+.js .flavor:not(.in) .ph::before{transform:scale(.3);opacity:0}
+.js .flavor:nth-child(2):not(.in) .ph::before{transform:rotate(140deg) scale(.3)}
 .flavor .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;box-shadow:0 18px 36px rgba(28,43,51,.14)}
 .flavor .tag{position:absolute;left:16px;bottom:16px;background:var(--d);color:var(--ink);font-family:var(--latin);font-weight:700;font-size:14px;line-height:1.2;padding:7px 13px;border-radius:999px;white-space:nowrap}
 .flavor[data-f="blood"] .tag{color:#fff;background:#B83A24}
@@ -90,8 +123,12 @@ a{color:inherit}
 .flavor .when{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--c) 45%,transparent);font-size:14px;color:var(--c)}
 
 /* 4 飲み方・シーン: 注ぐ一瞬の写真を1枚だけ傾ける */
-.scene-sec{background:var(--mizu)}
+.scene-sec{background:var(--mizu);position:relative}
 .scene{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}
+.scene-wrap{position:relative;isolation:isolate}
+.scene-wrap::before{content:"";position:absolute;z-index:-1;left:-22%;bottom:-18%;width:96%;aspect-ratio:1;background:#C4E0E6;-webkit-mask:url(img/splash-blob.svg) center/contain no-repeat;mask:url(img/splash-blob.svg) center/contain no-repeat;transform:rotate(-30deg);transition:transform .8s cubic-bezier(.2,.9,.25,1.2),opacity .5s}
+.scene-wrap::before{animation:wobble 9s ease-in-out infinite reverse}
+.js .scene-wrap:not(.in)::before{transform:rotate(-30deg) scale(.3);opacity:0}
 .scene-photo{transform:rotate(-2.5deg)}
 .scene-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:10px solid #fff;box-shadow:0 22px 44px rgba(28,43,51,.16)}
 .ways{list-style:none;display:grid;gap:0;margin-top:8px}
@@ -131,7 +168,7 @@ a{color:inherit}
 .notes li::before{content:"※"}
 
 /* 7 購入導線・フッター */
-.last{background:var(--teal);color:#fff;text-align:center;padding:96px 0}
+.last{background:var(--teal);color:#fff;text-align:center;padding:96px 0;position:relative}
 .last .h2{color:#fff}
 .last p{margin-top:12px;color:#DDEEF0}
 .last .btn{margin-top:26px;background:#fff;color:var(--teal-dk)}
@@ -148,9 +185,17 @@ a{color:inherit}
 @media (max-width:820px){
   body{font-size:15px}
   .logo small{display:none}
-  .fv-in{grid-template-columns:1fr;gap:20px;min-height:0;padding:0 0 44px}
-  .fv-photo{order:-1;margin:0 -20px}
-  .fv-photo img,.bubbles{border-radius:0}
+  .fv-in{grid-template-columns:1fr;gap:14px;min-height:0;padding:10px 0 60px}
+  .fv-photo{order:-1;margin:0 -12px}
+  .drops .pc{display:none}
+  .bubbles.dk span:nth-child(2),.bubbles.dk span:nth-child(3){display:none}
+  .bubbles.dk span:nth-child(1){left:3px;width:8px;height:8px}
+  .last .bubbles span:nth-child(3){display:none}
+  .edge{height:26px}
+  .flavor .ph::before{right:-20px;top:-34px;width:72%}
+  .flavor:nth-child(2) .ph::before{left:-20px}
+  .scene-wrap{max-width:320px;margin:0 auto}
+  .scene-wrap::before{left:-10%}
   .fv-catch{font-size:34px}
   .fv-sub{margin-top:12px;font-size:14.5px;line-height:1.8}
   .fv-price{margin-top:12px}
@@ -166,6 +211,7 @@ a{color:inherit}
   .flavor .ph img{aspect-ratio:4/4.3;object-position:50% 40%}
   .scene{grid-template-columns:1fr;gap:40px}
   .scene-photo{max-width:320px;margin:0 auto}
+  .scene-wrap .scene-photo{max-width:none}
   .set-grid{grid-template-columns:1fr;gap:32px}
   .plan .price{font-size:32px}
   .last{padding:72px 0}
@@ -175,7 +221,14 @@ a{color:inherit}
   .sticky b{font-family:var(--latin);font-size:20px;color:var(--ink)}
   .sticky a{display:inline-flex;align-items:center;min-height:46px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em;padding:0 22px;border-radius:999px}
 }
-@media (prefers-reduced-motion:reduce){.bubbles{display:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){
+  .bubbles{display:none}html{scroll-behavior:auto}
+  .drops i,.js .drops i{animation:none}
+  .flavor .ph::before,.scene-wrap::before{transition:none;animation:none}
+  .js .flavor:not(.in) .ph::before{transform:none;opacity:1}
+  .js .flavor:nth-child(2):not(.in) .ph::before{transform:rotate(140deg)}
+  .js .scene-wrap:not(.in)::before{transform:rotate(-30deg);opacity:1}
+}
 </style>
 </head>
 <body>
@@ -200,7 +253,16 @@ a{color:inherit}
       <span class="note">※見本ページのため、購入はできません</span>
     </div>
     <div class="fv-photo">
-      <img src="img/fv.jpg" alt="氷としぶきに囲まれた、水滴のついたラベルのない瓶" width="1600" height="1066" fetchpriority="high">
+      <div class="fv-shape"><img src="img/fv.jpg" alt="氷としぶきに囲まれた、水滴のついたラベルのない瓶" width="1600" height="1066" fetchpriority="high"></div>
+      <div class="drops" aria-hidden="true">
+        <i class="pc" style="--x:-6%;--y:28%;--s:24px;--r:-40deg;--fx:300px;--fy:70px;--w:.1s"></i>
+        <i class="pc" style="--x:-3%;--y:62%;--s:14px;--r:-80deg;--fx:280px;--fy:-40px;--c:var(--lemon);--o:.95;--w:.2s"></i>
+        <i style="--x:6%;--y:-5%;--s:16px;--r:-10deg;--fx:220px;--fy:160px;--c:var(--blood);--o:.8;--w:.15s"></i>
+        <i style="--x:28%;--y:-9%;--s:11px;--r:20deg;--fx:110px;--fy:190px;--w:.25s"></i>
+        <i style="--x:80%;--y:-8%;--s:20px;--r:60deg;--fx:-180px;--fy:180px;--c:var(--yuzu);--o:.95;--w:.12s"></i>
+        <i style="--x:95%;--y:18%;--s:12px;--r:100deg;--fx:-260px;--fy:110px;--w:.22s"></i>
+        <i class="pc" style="--x:1%;--y:92%;--s:12px;--r:-130deg;--fx:280px;--fy:-150px;--c:var(--blood);--o:.8;--w:.3s"></i>
+      </div>
       <div class="bubbles" aria-hidden="true">
         <span style="--x:12%;--s:12px;--d:6.5s;--w:0s"></span>
         <span style="--x:24%;--s:8px;--d:5.5s;--w:1.4s"></span>
@@ -210,6 +272,7 @@ a{color:inherit}
       </div>
     </div>
   </div>
+  <svg class="edge in" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#FCFDFD" d="M0,44 L0,26 C90,14 150,34 230,28 C310,22 340,4 392,12 C436,19 446,32 498,30 C576,27 612,10 690,15 C752,19 772,36 834,34 C910,31 950,10 1012,16 C1070,22 1092,38 1160,33 C1228,28 1266,8 1326,14 C1384,20 1412,30 1440,24 L1440,44 Z"/></svg>
 </section>
 
 <!-- 2 ブランド・製法 -->
@@ -266,9 +329,18 @@ a{color:inherit}
 
 <!-- 4 飲み方・シーン -->
 <section class="sec scene-sec" aria-labelledby="scene-h">
+  <svg class="edge up" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#EAF3F6" d="M0,44 L0,26 C90,14 150,34 230,28 C310,22 340,4 392,12 C436,19 446,32 498,30 C576,27 612,10 690,15 C752,19 772,36 834,34 C910,31 950,10 1012,16 C1070,22 1092,38 1160,33 C1228,28 1266,8 1326,14 C1384,20 1412,30 1440,24 L1440,44 Z"/></svg>
+  <div class="bubbles dk" aria-hidden="true">
+    <span style="--x:3%;--s:10px;--d:8s;--w:.5s"></span>
+    <span style="--x:7%;--s:15px;--d:9.5s;--w:3.2s"></span>
+    <span style="--x:93%;--s:12px;--d:8.6s;--w:1.6s"></span>
+    <span style="--x:96%;--s:8px;--d:7.2s;--w:4.4s"></span>
+  </div>
   <div class="wrap scene">
-    <div class="scene-photo">
-      <img src="img/scene_glass.jpg" alt="氷の入ったグラスに、瓶からソーダを注いでいるところ" width="880" height="1100" loading="lazy">
+    <div class="scene-wrap">
+      <div class="scene-photo">
+        <img src="img/scene_glass.jpg" alt="氷の入ったグラスに、瓶からソーダを注いでいるところ" width="880" height="1100" loading="lazy">
+      </div>
     </div>
     <div>
       <div class="sec-head" style="margin-bottom:28px">
@@ -282,6 +354,7 @@ a{color:inherit}
       </ul>
     </div>
   </div>
+  <svg class="edge down" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#EAF3F6" d="M0,44 L0,26 C90,14 150,34 230,28 C310,22 340,4 392,12 C436,19 446,32 498,30 C576,27 612,10 690,15 C752,19 772,36 834,34 C910,31 950,10 1012,16 C1070,22 1092,38 1160,33 C1228,28 1266,8 1326,14 C1384,20 1412,30 1440,24 L1440,44 Z"/></svg>
 </section>
 
 <!-- 5 ギフト・セット -->
@@ -347,6 +420,15 @@ a{color:inherit}
 
 <!-- 7 購入導線 -->
 <section class="last" aria-labelledby="last-h">
+  <svg class="edge up" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#0E6874" d="M0,44 L0,26 C90,14 150,34 230,28 C310,22 340,4 392,12 C436,19 446,32 498,30 C576,27 612,10 690,15 C752,19 772,36 834,34 C910,31 950,10 1012,16 C1070,22 1092,38 1160,33 C1228,28 1266,8 1326,14 C1384,20 1412,30 1440,24 L1440,44 Z"/></svg>
+  <div class="bubbles" aria-hidden="true">
+    <span style="--x:4%;--s:12px;--d:6.8s;--w:0s"></span>
+    <span style="--x:9%;--s:8px;--d:5.8s;--w:2.1s"></span>
+    <span style="--x:15%;--s:16px;--d:7.6s;--w:3.6s"></span>
+    <span style="--x:85%;--s:14px;--d:7.2s;--w:1s"></span>
+    <span style="--x:91%;--s:9px;--d:6s;--w:2.8s"></span>
+    <span style="--x:96%;--s:12px;--d:6.6s;--w:4.2s"></span>
+  </div>
   <div class="wrap">
     <h2 class="h2" id="last-h">まずは、<br>3つの味を2本ずつ。</h2>
     <p>6本セット ¥3,240(税込・送料別)</p>
@@ -372,5 +454,14 @@ a{color:inherit}
   <p>6本セット<br><b>¥3,240</b> 税込〜</p>
   <a href="#buy">セットを選ぶ</a>
 </div>
+<script>
+/* 味のカードとシーンの写真が画面に入ったとき、後ろのしぶきを1回だけ弾けさせる */
+(function(){
+  var els=document.querySelectorAll(".flavor,.scene-wrap");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.35});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
