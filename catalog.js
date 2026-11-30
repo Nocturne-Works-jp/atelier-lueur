@@ -52,7 +52,7 @@ window.NW_CATALOG = {
       tags: ["教室・講座", "体験レッスン", "時間割"],
       href: "./d/", thumb: "./thumbs/d.jpg",
       alt: "D案の写真。朝の光が入るスタジオで、マットの上で両腕を上に伸ばす人の後ろ姿",
-      added: "2026-12-02"
+      added: "2026-11-30"
     },
     {
       id: "e", cat: "goods", label: "E",
@@ -61,7 +61,7 @@ window.NW_CATALOG = {
       tags: ["明るい", "シズル感", "味ごとの色"],
       href: "./e/", thumb: "./thumbs/e.jpg",
       alt: "E案の写真。氷としぶきに囲まれた、水滴のついたラベルのない瓶",
-      added: "2026-12-03"
+      added: "2026-11-30"
     }
   ]
 };
