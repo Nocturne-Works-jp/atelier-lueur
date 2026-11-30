@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>SHIZUKU SODA 柑橘のクラフトソーダ|LP制作見本(架空ブランド)</title>
+<meta name="description" content="Nocturne Works のLP制作見本。架空のクラフトソーダで、しぶき・泡・味ごとの色面など、商品を明るく弾ける写真で見せる形を実演しています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FCFDFD; --mizu:#EAF3F6; --mizu-dk:#D5E7EC;
+  --ink:#1C2B33; --ink-soft:#4D5D66; --line:#DCE5E8;
+  --teal:#0E6874; --teal-dk:#0A5059;
+  --lemon:#F2D23C; --lemon-bg:#FBF3CA; --lemon-ink:#685706;
+  --yuzu:#B9C94A; --yuzu-bg:#EEF2D4; --yuzu-ink:#4A5512;
+  --blood:#E0563E; --blood-bg:#FBE1DA; --blood-ink:#8C2614;
+  --maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+  --gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --latin:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:var(--gothic);font-size:16px;line-height:1.9;letter-spacing:.03em;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+.latin{font-family:var(--latin);letter-spacing:0}
+
+.sample-bar{background:var(--ink);color:#E6ECEC;font-size:13px;text-align:center;padding:6px 12px;letter-spacing:.04em;line-height:1.6}
+.hd .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-family:var(--latin);font-weight:700;font-size:22px;letter-spacing:.04em;text-decoration:none}
+.logo small{font-family:var(--gothic);font-weight:500;font-size:13px;letter-spacing:.06em;margin-left:10px;color:var(--ink-soft)}
+.hd-buy{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;text-decoration:none;color:var(--teal);white-space:nowrap}
+.hd-buy span{border-bottom:2px solid currentColor}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.08em;border-radius:999px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--teal-dk)}
+.btn[disabled]{cursor:not-allowed}
+.note{display:block;margin-top:10px;font-size:13px;color:var(--ink-soft)}
+
+/* 1 FV: 写真を右端まで大きく。泡だけが上る */
+.fv{position:relative;background:var(--mizu);overflow:hidden}
+.fv-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:48px;min-height:min(82svh,700px);padding:48px 0 64px}
+.fv-copy{position:relative;z-index:2}
+.fv-catch{font-family:var(--maru);font-weight:700;font-size:clamp(38px,4.8vw,62px);line-height:1.3;letter-spacing:.04em}
+.fv-sub{margin-top:20px;max-width:21em}
+.fv-price{margin-top:24px;font-size:14px}
+.fv-price b{font-family:var(--latin);font-size:28px;font-weight:700;margin:0 2px}
+.fv .btn{margin-top:18px}
+.fv-photo{position:relative;margin-right:calc((100vw - min(100vw - 40px,var(--wrap))) / -2)}
+.fv-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:36px 0 0 36px}
+.bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:36px 0 0 36px}
+.bubbles span{position:absolute;bottom:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 6px rgba(14,104,116,.18);opacity:0;animation:rise var(--d) ease-in infinite;animation-delay:var(--w)}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(-62vh);opacity:0}}
+
+/* 共通の見出し */
+.sec{padding:116px 0}
+.sec-head{margin-bottom:52px}
+.sec-head .latin{display:block;font-weight:700;font-size:15px;color:var(--teal);margin-bottom:6px}
+.h2{font-family:var(--maru);font-weight:700;font-size:clamp(26px,3vw,38px);line-height:1.5;letter-spacing:.04em}
+.sec-head p{margin-top:14px;color:var(--ink-soft);max-width:34em}
+
+/* 2 ブランド・製法: 果実の接写+3つの手順 */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.story-photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.steps{list-style:none;margin-top:32px;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.steps .n{width:44px;height:44px;border-radius:50%;background:var(--mizu-dk);color:var(--teal-dk);font-family:var(--latin);font-weight:700;font-size:18px;display:grid;place-items:center}
+.steps h3{font-family:var(--maru);font-weight:700;font-size:18px;line-height:1.6}
+.steps p{font-size:14.5px;color:var(--ink-soft);margin-top:2px}
+
+/* 3 フレーバー: 味ごとの色面から写真がはみ出す */
+.flav-sec{background:var(--white)}
+.flavors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
+.flavor{position:relative;background:var(--bg);border-radius:28px;padding:0 26px 30px;margin-top:84px}
+.flavor[data-f="lemon"]{--bg:var(--lemon-bg);--c:var(--lemon-ink);--d:var(--lemon)}
+.flavor[data-f="yuzu"]{--bg:var(--yuzu-bg);--c:var(--yuzu-ink);--d:var(--yuzu)}
+.flavor[data-f="blood"]{--bg:var(--blood-bg);--c:var(--blood-ink);--d:var(--blood)}
+.flavor .ph{position:relative;margin:-84px 0 0}
+.flavor .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;box-shadow:0 18px 36px rgba(28,43,51,.14)}
+.flavor .tag{position:absolute;left:16px;bottom:16px;background:var(--d);color:var(--ink);font-family:var(--latin);font-weight:700;font-size:14px;line-height:1.2;padding:7px 13px;border-radius:999px;white-space:nowrap}
+.flavor[data-f="blood"] .tag{color:#fff;background:#B83A24}
+.flavor h3{font-family:var(--maru);font-weight:700;font-size:22px;color:var(--c);margin-top:20px}
+.flavor p{font-size:14.5px;margin-top:8px}
+.flavor .when{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--c) 45%,transparent);font-size:14px;color:var(--c)}
+
+/* 4 飲み方・シーン: 注ぐ一瞬の写真を1枚だけ傾ける */
+.scene-sec{background:var(--mizu)}
+.scene{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}
+.scene-photo{transform:rotate(-2.5deg)}
+.scene-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:10px solid #fff;box-shadow:0 22px 44px rgba(28,43,51,.16)}
+.ways{list-style:none;display:grid;gap:0;margin-top:8px}
+.ways li{padding:20px 0;border-top:1px solid var(--mizu-dk)}
+.ways li:last-child{border-bottom:1px solid var(--mizu-dk)}
+.ways h3{font-family:var(--maru);font-weight:700;font-size:19px}
+.ways p{font-size:14.5px;color:var(--ink-soft);margin-top:4px}
+
+/* 5 ギフト・セット */
+.set-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+.set-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:24px}
+.gift-note{margin-top:18px;background:var(--mizu);border-radius:16px;padding:18px 22px;font-size:14.5px}
+.gift-note b{font-family:var(--maru);font-size:16px;display:block;margin-bottom:2px}
+.plans{display:grid;gap:18px}
+.plan{background:var(--white);border-radius:20px;padding:26px 26px 22px;border:1px solid var(--line)}
+.plan h3{font-family:var(--maru);font-weight:700;font-size:19px}
+.plan .desc{font-size:14px;color:var(--ink-soft);margin-top:2px}
+.plan .price{font-family:var(--latin);font-weight:700;font-size:36px;line-height:1.2;margin-top:10px}
+.plan .price small{font-family:var(--gothic);font-weight:400;font-size:13px;margin-left:6px;color:var(--ink-soft)}
+.plan .btn{width:100%;margin-top:14px}
+.spec{width:100%;border-collapse:collapse;font-size:14px;margin-top:36px}
+.spec th,.spec td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
+.spec th{width:7.5em;color:var(--ink-soft)}
+
+/* 6 FAQ・注記 */
+.faq-sec{background:var(--mizu)}
+.faq{max-width:760px;margin:0 auto}
+.faq details{border-top:1px solid var(--mizu-dk)}
+.faq details:last-of-type{border-bottom:1px solid var(--mizu-dk)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;position:relative;font-weight:500;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:var(--latin);font-size:24px;color:var(--teal)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 22px;font-size:14.5px;color:#34434B}
+.notes{max-width:760px;margin:40px auto 0;list-style:none;font-size:13px;color:var(--ink-soft);line-height:1.9}
+.notes li{padding-left:1em;text-indent:-1em}
+.notes li::before{content:"※"}
+
+/* 7 購入導線・フッター */
+.last{background:var(--teal);color:#fff;text-align:center;padding:96px 0}
+.last .h2{color:#fff}
+.last p{margin-top:12px;color:#DDEEF0}
+.last .btn{margin-top:26px;background:#fff;color:var(--teal-dk)}
+.last .btn:hover{background:var(--mizu)}
+.last .note{color:#CFE6E9}
+.ft{background:var(--ink);color:#C7D0D2;padding:56px 0 120px;font-size:13px;line-height:2}
+.ft .logo{color:#fff;display:inline-block;margin-bottom:12px}
+.disclaimer{list-style:none;border:1px solid #3A474C;border-radius:14px;padding:18px 22px;margin:16px 0}
+.disclaimer li{padding-left:1em;text-indent:-1em}
+.disclaimer li::before{content:"・"}
+
+.sticky{display:none}
+
+@media (max-width:820px){
+  body{font-size:15px}
+  .logo small{display:none}
+  .fv-in{grid-template-columns:1fr;gap:20px;min-height:0;padding:0 0 44px}
+  .fv-photo{order:-1;margin:0 -20px}
+  .fv-photo img,.bubbles{border-radius:0}
+  .fv-catch{font-size:34px}
+  .fv-sub{margin-top:12px;font-size:14.5px;line-height:1.8}
+  .fv-price{margin-top:12px}
+  .fv-price b{font-size:24px}
+  .fv .btn{margin-top:10px;width:100%}
+  .sec{padding:80px 0}
+  .sec-head{margin-bottom:36px}
+  .story{grid-template-columns:1fr;gap:36px}
+  .story-photo{max-width:300px;margin:0 auto}
+  .flavors{grid-template-columns:1fr;gap:8px;max-width:400px;margin:0 auto}
+  .flavor{margin-top:72px}
+  .flavor .ph{margin-top:-72px}
+  .flavor .ph img{aspect-ratio:4/4.3;object-position:50% 40%}
+  .scene{grid-template-columns:1fr;gap:40px}
+  .scene-photo{max-width:320px;margin:0 auto}
+  .set-grid{grid-template-columns:1fr;gap:32px}
+  .plan .price{font-size:32px}
+  .last{padding:72px 0}
+  .last .btn{width:100%}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;justify-content:space-between;gap:12px;background:rgba(252,253,253,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .sticky p{font-size:13px;line-height:1.4;color:var(--ink-soft)}
+  .sticky b{font-family:var(--latin);font-size:20px;color:var(--ink)}
+  .sticky a{display:inline-flex;align-items:center;min-height:46px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em;padding:0 22px;border-radius:999px}
+}
+@media (prefers-reduced-motion:reduce){.bubbles{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="sample-bar">LP制作の見本です。架空のブランドで、写真は生成画像です。</div>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top">SHIZUKU SODA<small>柑橘のクラフトソーダ</small></a>
+    <a class="hd-buy" href="#buy"><span>セットを選ぶ</span></a>
+  </div>
+</header>
+
+<main id="top">
+<!-- 1 FV -->
+<section class="fv" aria-labelledby="fv-h">
+  <div class="wrap fv-in">
+    <div class="fv-copy">
+      <h1 class="fv-catch" id="fv-h">果実を、<br>しゅわっと。</h1>
+      <p class="fv-sub">柑橘の果汁を、甘さひかえめのソーダに。冷やした瓶を開ける、その一瞬のためにつくりました。</p>
+      <p class="fv-price">6本セット <b>¥3,240</b>(税込)から</p>
+      <a class="btn" href="#buy">セットを選ぶ</a>
+      <span class="note">※見本ページのため、購入はできません</span>
+    </div>
+    <div class="fv-photo">
+      <img src="img/fv.jpg" alt="氷としぶきに囲まれた、水滴のついたラベルのない瓶" width="1600" height="1066" fetchpriority="high">
+      <div class="bubbles" aria-hidden="true">
+        <span style="--x:12%;--s:12px;--d:6.5s;--w:0s"></span>
+        <span style="--x:24%;--s:8px;--d:5.5s;--w:1.4s"></span>
+        <span style="--x:70%;--s:16px;--d:7.5s;--w:.6s"></span>
+        <span style="--x:82%;--s:10px;--d:6s;--w:2.2s"></span>
+        <span style="--x:91%;--s:13px;--d:7s;--w:3s"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ブランド・製法 -->
+<section class="sec" aria-labelledby="story-h">
+  <div class="wrap story">
+    <div class="story-photo">
+      <img src="img/ingredient.jpg" alt="水しぶきの中のレモン・ゆず・オレンジ" width="1000" height="1000" loading="lazy">
+    </div>
+    <div>
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="latin">How we make</span>
+        <h2 class="h2" id="story-h">搾って、合わせて、<br>すぐ詰める。</h2>
+        <p>使うのは、果汁と、きび砂糖と、炭酸だけ。小さな工房で、少しずつつくっています。</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1</span><div><h3>果実を搾る</h3><p>皮の香りも残したいので、皮ごと軽く搾ります。</p></div></li>
+        <li><span class="n">2</span><div><h3>甘さを控えて合わせる</h3><p>果実の酸味が先に来るように、砂糖は少なめにしています。</p></div></li>
+        <li><span class="n">3</span><div><h3>強めの炭酸で瓶に詰める</h3><p>グラスに注いだあとも、細かい泡がしばらく続くようにしています。</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3 フレーバー -->
+<section class="sec flav-sec" id="flavors" aria-labelledby="flavors-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="latin">3 flavors</span>
+      <h2 class="h2" id="flavors-h">3つの味から選べます</h2>
+      <p>同じ瓶でも、中の色と香りがまったく違います。</p>
+    </div>
+    <div class="flavors">
+      <article class="flavor" data-f="lemon">
+        <div class="ph"><img src="img/flavor_lemon.jpg" alt="輪切りのレモンが入った、淡い黄色のソーダの瓶" width="880" height="1100" loading="lazy"><span class="tag">01 LEMON</span></div>
+        <h3>レモン</h3>
+        <p>まっすぐな酸味と、軽い苦み。3つの中で、いちばんさっぱりした味です。</p>
+        <p class="when">暑い日の、最初の1本に</p>
+      </article>
+      <article class="flavor" data-f="yuzu">
+        <div class="ph"><img src="img/flavor_yuzu.jpg" alt="ゆずの実に囲まれた、淡い色のソーダの瓶" width="880" height="1100" loading="lazy"><span class="tag">02 YUZU</span></div>
+        <h3>ゆず</h3>
+        <p>ふたを開けた瞬間に、香りが立ちます。酸味はおだやかです。</p>
+        <p class="when">和食のとなりに</p>
+      </article>
+      <article class="flavor" data-f="blood">
+        <div class="ph"><img src="img/flavor_orange.jpg" alt="ブラッドオレンジの断面と、赤いソーダの瓶" width="880" height="1100" loading="lazy"><span class="tag">03 BLOOD ORANGE</span></div>
+        <h3>ブラッドオレンジ</h3>
+        <p>深い赤色と、ほろ苦い甘さ。グラスに注ぐと、色がよく映えます。</p>
+        <p class="when">人が集まる日に</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4 飲み方・シーン -->
+<section class="sec scene-sec" aria-labelledby="scene-h">
+  <div class="wrap scene">
+    <div class="scene-photo">
+      <img src="img/scene_glass.jpg" alt="氷の入ったグラスに、瓶からソーダを注いでいるところ" width="880" height="1100" loading="lazy">
+    </div>
+    <div>
+      <div class="sec-head" style="margin-bottom:28px">
+        <span class="latin">How to enjoy</span>
+        <h2 class="h2" id="scene-h">冷やして、<br>氷のグラスへ。</h2>
+      </div>
+      <ul class="ways">
+        <li><h3>よく冷やして、そのまま</h3><p>冷蔵庫で冷やした瓶から。開けたての香りがいちばん強く感じられます。</p></li>
+        <li><h3>氷を入れたグラスに注ぐ</h3><p>グラスの縁から静かに注ぐと、泡が長く続きます。</p></li>
+        <li><h3>食事といっしょに</h3><p>甘さが控えめなので、ごはんのときにも合わせやすい味です。</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ギフト・セット -->
+<section class="sec" id="buy" aria-labelledby="buy-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="latin">Gift &amp; Set</span>
+      <h2 class="h2" id="buy-h">セットを選ぶ</h2>
+    </div>
+    <div class="set-grid">
+      <div>
+        <div class="set-photo"><img src="img/gift_box.jpg" alt="クラフトの箱に並んだ6本の瓶" width="1600" height="1066" loading="lazy"></div>
+        <div class="gift-note"><b>贈りものにも</b>のし・メッセージカードをお付けできます(無料)。ご注文のときに、備考欄にお書きください。</div>
+      </div>
+      <div>
+        <div class="plans">
+          <div class="plan">
+            <h3>6本セット</h3>
+            <p class="desc">3つの味を2本ずつ。はじめての方に。</p>
+            <p class="price">¥3,240<small>税込・送料別</small></p>
+            <button class="btn" type="button" disabled aria-describedby="dummy1">カートに入れる</button>
+            <span class="note" id="dummy1">見本のため、ボタンは動きません</span>
+          </div>
+          <div class="plan">
+            <h3>12本ギフトセット</h3>
+            <p class="desc">好きな味を選べます。贈りもの用の箱でお届けします。</p>
+            <p class="price">¥6,480<small>税込・送料無料</small></p>
+            <button class="btn" type="button" disabled aria-describedby="dummy2">カートに入れる</button>
+            <span class="note" id="dummy2">見本のため、ボタンは動きません</span>
+          </div>
+        </div>
+        <table class="spec">
+          <tr><th>内容量</th><td>250ml(瓶)</td></tr>
+          <tr><th>原材料</th><td>果汁(レモン/ゆず/ブラッドオレンジ)、きび砂糖、炭酸</td></tr>
+          <tr><th>保存方法</th><td>直射日光を避け、冷蔵庫で保存してください</td></tr>
+          <tr><th>賞味期限</th><td>製造から6か月</td></tr>
+          <tr><th>送料</th><td>6本セットは全国一律 ¥800/12本ギフトセットは無料</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 FAQ・注記 -->
+<section class="sec faq-sec" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head" style="text-align:center">
+      <h2 class="h2" id="faq-h">よくある質問</h2>
+    </div>
+    <div class="faq">
+      <details><summary>開けたあとは、どれくらいもちますか?</summary><p>開けたあとは炭酸が抜けやすいため、その日のうちにお飲みください。</p></details>
+      <details><summary>瓶は返却が必要ですか?</summary><p>返却は不要です。お住まいの地域の分け方に従って、資源ごみに出してください。</p></details>
+      <details><summary>味を選んでセットにできますか?</summary><p>12本ギフトセットは、3つの味から好きな組み合わせを選べます(1種類12本も可)。</p></details>
+      <details><summary>届く日を指定できますか?</summary><p>ご注文から3日後以降の日付で指定できます。贈りものの場合は、お届け先のご都合もご確認ください。</p></details>
+    </div>
+    <ul class="notes">
+      <li>原材料の果実が気になる方は、上の原材料の欄をご確認のうえお選びください。</li>
+      <li>炭酸が強めのため、開けるときは瓶を振らないでください。</li>
+      <li>味の感じ方には好みがあります。写真はイメージで、実際の色とは異なる場合があります。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 購入導線 -->
+<section class="last" aria-labelledby="last-h">
+  <div class="wrap">
+    <h2 class="h2" id="last-h">まずは、<br>3つの味を2本ずつ。</h2>
+    <p>6本セット ¥3,240(税込・送料別)</p>
+    <a class="btn" href="#buy">セットを選ぶ</a>
+    <span class="note">※見本ページのため、購入はできません</span>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <span class="logo">SHIZUKU SODA</span>
+    <ul class="disclaimer">
+      <li>このページは、Nocturne Works のLP制作の見本です。SHIZUKU SODA は架空のブランドで、実在の商品・会社とは関係ありません。</li>
+      <li>掲載している写真は、画像生成AIで作った画像です。</li>
+      <li>購入ボタンは見本のため動きません。商品の販売はしていません。価格・内容量・原材料・送料などはすべて架空の設定です。</li>
+    </ul>
+    <p>制作:Nocturne Works(LP制作見本)</p>
+  </div>
+</footer>
+
+<div class="sticky" aria-label="購入">
+  <p>6本セット<br><b>¥3,240</b> 税込〜</p>
+  <a href="#buy">セットを選ぶ</a>
+</div>
+</body>
+</html>
